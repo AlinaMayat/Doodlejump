@@ -10,7 +10,7 @@ function setup() {
 }
 
 const myCharacter = new Character(10, 20, 70, 124);
-const myBook = new Book(100, 100);
+const myBook = new Book(100, 200);
 const myHat = new Hat(200, 200);
 const myPlate = new Plate(0,0);
 
