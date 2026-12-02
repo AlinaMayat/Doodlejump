@@ -7,8 +7,8 @@ export default class Character {
       this.yPos = y;
       this.width = width;
       this.height = height;
-      this.ySpeed = -5;
-      this.gravity = 1;
+      this.ySpeed = 0;
+      this.gravity = 0.5;
     }
 
   draw(){
