@@ -1,4 +1,3 @@
-
 import { Character } from "./gameCharacter.js";
 import { Book } from "./platformNormal.js";
 import { Hat } from "./platformMovable.js";
@@ -25,48 +24,45 @@ function draw() {
   myPlate.draw();
   myCharacter.draw();
 
-
   //Start screen
   //3, 2, 1, GO!
 
   //losing screen
   //You Lost!
 
-
-  // Character collision 
+  // Character collision
   let characterBottom = myCharacter.yPos + 600;
   let characterLeft = myCharacter.xPos + 196;
   let characterRight = myCharacter.xPos + 266;
 
-  // Book collision 
+  // Book collision
   let bookTop = myBook.y + 250;
   let bookLeft = myBook.x + 85;
   let bookRight = myBook.x + 215;
 
   // Book collision
- if (
-  myCharacter.ySpeed > 0 &&
-  characterBottom >= bookTop &&
-  characterBottom - myCharacter.ySpeed <= bookTop &&
-  characterRight > bookLeft &&
-  characterLeft < bookRight
-) {
-  myCharacter.yPos = bookTop - 600;
-  myCharacter.ySpeed = -10;
-}
+  if (
+    myCharacter.ySpeed > 0 &&
+    characterBottom >= bookTop &&
+    characterBottom - myCharacter.ySpeed <= bookTop &&
+    characterRight > bookLeft &&
+    characterLeft < bookRight
+  ) {
+    myCharacter.yPos = bookTop - 600;
+    myCharacter.ySpeed = -10;
+  }
 
+  //function character
+  myCharacter.yPos += myCharacter.ySpeed;
+  myCharacter.ySpeed += myCharacter.gravity;
+  if (myCharacter.yPos > 10) {
+    myCharacter.ySpeed = -10;
+  }
 
-//function character
-myCharacter.yPos += myCharacter.ySpeed;
-myCharacter.ySpeed += myCharacter.gravity;
-if(myCharacter.yPos > 10){
-  myCharacter.ySpeed =- 10;
-}
-
- if(keyIsDown(LEFT_ARROW)){
-  myCharacter.xPos -= 10;
- }
- if (keyIsDown(RIGHT_ARROW)){
-  myCharacter.xPos += 10;
- }
+  if (keyIsDown(LEFT_ARROW)) {
+    myCharacter.xPos -= 10;
+  }
+  if (keyIsDown(RIGHT_ARROW)) {
+    myCharacter.xPos += 10;
+  }
 }
