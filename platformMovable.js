@@ -1,7 +1,10 @@
 export default class Hat {
-  constructor(x, y) {
-    this.x = x;
-    this.y = y;
+  constructor(x, y, width, height) {
+    this.xPos = x;
+    this.yPos = y;
+    this.width = width;
+    this.height = height;
+
   }
 
   draw() {
