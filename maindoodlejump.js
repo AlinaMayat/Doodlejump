@@ -18,6 +18,7 @@ const myBook2 = new Book(170, 170);
 const myHat = new Hat(200, 200);
 const myPlate = new Plate(200, 30);
 
+
 function draw() {
   background(153, 113, 67);
   myCharacter.draw();
@@ -56,6 +57,7 @@ myBook2.draw();
     myCharacter.ySpeed = -10;
   }
 
+  // hat
   //function character
   myCharacter.yPos += myCharacter.ySpeed;
   myCharacter.ySpeed += myCharacter.gravity;
@@ -69,4 +71,5 @@ myBook2.draw();
   if (keyIsDown(RIGHT_ARROW)) {
     myCharacter.xPos += 10;
   }
+
 }
