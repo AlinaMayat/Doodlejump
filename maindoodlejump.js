@@ -14,8 +14,6 @@ const myBook = new Book(100, 200);
 const myHat = new Hat(200, 200);
 const myPlate = new Plate(0,0);
 
-
- 
 function draw() {
   background(153, 113, 67);
   myCharacter.draw();
@@ -32,21 +30,23 @@ function draw() {
 
   //Normal platform - Books
 
-  //Moving platform - hat
+  //Moving platform - cards
 
   //Breaking platforms - Teacups/porcelain
 
   //losing screen
   //You Lost!
-
-
-//function character
- if(keyIsDown(LEFT_ARROW)){
-  myCharacter.xPos -= 10;
- }
- if (keyIsDown(RIGHT_ARROW)){
-  myCharacter.xPos += 10;
- }
+}
+  //functions
+    //karaktär
+    
+function keyPressed() {
+  if (keyCode === LEFT_ARROW) {
+    myCharacter.xPos -= 10;
+  } else if (keyCode === RIGHT_ARROW) {
+    myCharacter.xPos += 10;
+  }
 }
 
-  
+    //movable platform
+    
