@@ -18,6 +18,7 @@ const myBook2 = new Book(240, 170);
 const myHat = new Hat(200, 20);
 const myPlate = new Plate(200, 30);
 
+
 function draw() {
   background(153, 113, 67);
   myCharacter.draw();
@@ -85,4 +86,5 @@ if (
   if (keyIsDown(RIGHT_ARROW)) {
     myCharacter.xPos += 10;
   }
+
 }
