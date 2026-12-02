@@ -9,15 +9,9 @@ function setup() {
   createCanvas(500, 700);
 }
 
-<<<<<<< Updated upstream
 const myCharacter = new Character(10, 20, 70, 124);
-const myBook = new Book(100, 200);
-=======
-// Create Platforms and Character
-const myCharacter = new Character(10, -100, 70, 124);
-const myBook = new Book(100, 260);
->>>>>>> Stashed changes
-const myHat = new Hat(200, 200);
+const myBook = new Book(100,300);
+const myHat = new Hat(200, 400);
 const myPlate = new Plate(0,0);
 
 
@@ -58,5 +52,5 @@ if(myCharacter.yPos > 10){
  }
  if (keyIsDown(RIGHT_ARROW)){
   myCharacter.xPos += 10;
- }
+}
 }
