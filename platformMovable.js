@@ -1,9 +1,7 @@
 export default class Hat {
-  constructor(x, y, width, height) {
+  constructor(x, y) {
     this.xPos = x;
     this.yPos = y;
-    this.width = width;
-    this.height = height;
 
   }
 

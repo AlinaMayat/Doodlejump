@@ -9,41 +9,51 @@ function setup() {
   createCanvas(500, 700);
 }
 
-<<<<<<< Updated upstream
+//Character
 const myCharacter = new Character(10, 20, 70, 124);
-const myBook = new Book(100, 200);
-=======
-// Create Platforms and Character
-const myCharacter = new Character(10, -100, 70, 124);
-const myBook = new Book(100, 260);
->>>>>>> Stashed changes
+
+//Platforms
+const myBook = new Book(100, 270);
 const myHat = new Hat(200, 200);
-const myPlate = new Plate(0,0);
+const myPlate = new Plate(200, 100);
 
-
- 
 function draw() {
   background(153, 113, 67);
   myCharacter.draw();
-
   myBook.draw();
   myHat.draw();
   myPlate.draw();
   myCharacter.draw();
 
+
   //Start screen
   //3, 2, 1, GO!
 
-  //Character
-
-  //Normal platform - Books
-
-  //Moving platform - hat
-
-  //Breaking platforms - Teacups/porcelain
-
   //losing screen
   //You Lost!
+
+
+  // Character collision 
+  let characterBottom = myCharacter.yPos + 600;
+  let characterLeft = myCharacter.xPos + 196;
+  let characterRight = myCharacter.xPos + 266;
+
+  // Book collision 
+  let bookTop = myBook.y + 250;
+  let bookLeft = myBook.x + 85;
+  let bookRight = myBook.x + 215;
+
+  // Book collision
+ if (
+  myCharacter.ySpeed > 0 &&
+  characterBottom >= bookTop &&
+  characterBottom - myCharacter.ySpeed <= bookTop &&
+  characterRight > bookLeft &&
+  characterLeft < bookRight
+) {
+  myCharacter.yPos = bookTop - 600;
+  myCharacter.ySpeed = -10;
+}
 
 
 //function character
