@@ -13,13 +13,17 @@ const myCharacter = new Character(10, 20, 70, 124);
 
 //Platforms
 const myBook = new Book(100, 270);
+const myBook2 = new Book(170, 170);
+
 const myHat = new Hat(200, 200);
-const myPlate = new Plate(200, 100);
+const myPlate = new Plate(200, 30);
 
 function draw() {
   background(153, 113, 67);
   myCharacter.draw();
   myBook.draw();
+myBook2.draw();
+
   myHat.draw();
   myPlate.draw();
   myCharacter.draw();
@@ -32,8 +36,8 @@ function draw() {
 
   // Character collision
   let characterBottom = myCharacter.yPos + 600;
-  let characterLeft = myCharacter.xPos + 196;
-  let characterRight = myCharacter.xPos + 266;
+  let characterLeft = myCharacter.xPos + 210;
+  let characterRight = myCharacter.xPos + 250;
 
   // Book collision
   let bookTop = myBook.y + 250;

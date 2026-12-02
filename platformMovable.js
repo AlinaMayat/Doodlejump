@@ -7,7 +7,7 @@ export default class Hat {
 
   draw() {
     push();
-    translate(this.x, this.y);
+    translate(this.xPos, this.yPos);
 
     fill(120, 150, 100);
     rect(165, 300, 70, 40);
