@@ -34,9 +34,7 @@ export default class Book {
   }
 
   isColliding(character, books, hats){
-    for(let book of books){
-      if(...)
-    }
+    
   }
 }
 
