@@ -74,6 +74,7 @@ if (
   myCharacter.yPos = book2Top - 600;
   myCharacter.ySpeed = -10;
 }
+
   //hat
   myHat.xPos = myHat.xPos + myhatSpeed;
   if(myHat.xPos < 180 || myHat.xPos > 260) {
