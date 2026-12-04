@@ -59,27 +59,42 @@ myBook2.draw();
     myCharacter.ySpeed = -10;
   }
 
-// Book2 collision
-let book2Top = myBook2.y + 250;
-let book2Left = myBook2.x + 85;
-let book2Right = myBook2.x + 215;
+  // Book2 collision
+  let book2Top = myBook2.y + 250;
+  let book2Left = myBook2.x + 85;
+  let book2Right = myBook2.x + 215;
 
-if (
-  myCharacter.ySpeed > 0 &&
-  characterBottom >= book2Top &&
-  characterBottom - myCharacter.ySpeed <= book2Top &&
-  characterRight > book2Left &&
-  characterLeft < book2Right
-) {
-  myCharacter.yPos = book2Top - 600;
-  myCharacter.ySpeed = -10;
-}
+  if (
+    myCharacter.ySpeed > 0 &&
+    characterBottom >= book2Top &&
+    characterBottom - myCharacter.ySpeed <= book2Top &&
+    characterRight > book2Left &&
+    characterLeft < book2Right
+    ) {
+    myCharacter.yPos = book2Top - 600;
+    myCharacter.ySpeed = -10;
+    }
   //hat
   myHat.xPos = myHat.xPos + myhatSpeed;
   if(myHat.xPos < 180 || myHat.xPos > 260) {
     myhatSpeed =- myhatSpeed;
   }
 
+  // hat collision
+   let myHatTop = myHat.yPos + 300;
+   let myHatLeft = myHat.xPos + 165;
+   let myHatRight = myHat.xPos + 235;
+   if (
+    myCharacter.ySpeed > 0 &&
+    characterBottom >= myHatTop &&
+    characterBottom - myCharacter.ySpeed <= myHatTop &&
+    characterRight > myHatLeft &&
+    characterLeft < myHatRight
+    ) {
+    myCharacter.yPos = myHatTop - 600;
+    myCharacter.ySpeed = -10;
+    }
+   
   //function character
   myCharacter.yPos += myCharacter.ySpeed;
   myCharacter.ySpeed += myCharacter.gravity;

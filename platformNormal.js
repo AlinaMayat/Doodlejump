@@ -32,6 +32,12 @@ export default class Book {
 
     pop();
   }
+
+  isColliding(character, books, hats){
+    for(let book of books){
+      if(...)
+    }
+  }
 }
 
 const mybook1 = new Book(0, 0);
