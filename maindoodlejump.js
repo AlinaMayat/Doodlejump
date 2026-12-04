@@ -3,6 +3,8 @@ import { Book } from "./platformNormal.js";
 import { Hat } from "./platformMovable.js";
 import { Plate } from "./platformBreakable.js";
 
+
+let myhatSpeed = 1.5;
 // Background
 function setup() {
   createCanvas(500, 700);
@@ -16,7 +18,7 @@ const myBook = new Book(100, 270);
 const myBook2 = new Book(240, 170);
 
 const myHat = new Hat(200, 20);
-const myPlate = new Plate(200, 30);
+const myPlate = new Plate(10, 0);
 
 
 function draw() {
@@ -72,6 +74,11 @@ if (
   myCharacter.yPos = book2Top - 600;
   myCharacter.ySpeed = -10;
 }
+  //hat
+  myHat.xPos = myHat.xPos + myhatSpeed;
+  if(myHat.xPos < 180 || myHat.xPos > 260) {
+    myhatSpeed =- myhatSpeed;
+  }
 
   //function character
   myCharacter.yPos += myCharacter.ySpeed;
