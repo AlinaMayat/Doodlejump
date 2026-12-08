@@ -1,3 +1,5 @@
+
+
 let x =10;
 let speedCharacter = 50;
 
@@ -72,5 +74,6 @@ export default class Character {
 
     pop(); 
   }
+
 }
 

@@ -35,15 +35,12 @@ export default class Book {
 }
 
 const mybook1 = new Book(0, 0);
-const mybook2 = new Book(140, -200);
-const mybook3 = new Book(100, 200);
 
 
 function draw() {
 
   mybook1.draw();
-  mybook2.draw();
-  mybook3.draw();
+  
 
 
 }

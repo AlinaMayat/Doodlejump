@@ -2,6 +2,7 @@ export default class Hat {
   constructor(x, y) {
     this.xPos = x;
     this.yPos = y;
+    
 
   }
 
