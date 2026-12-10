@@ -3,11 +3,14 @@ import { Book } from "./platformNormal.js";
 import { Hat } from "./platformMovable.js";
 import { Plate } from "./platformBreakable.js";
 import Button from "./startButton.js";
+import GameOver from "./loosingScene.js";
 
 let button;
+let GameOverScreen;
 let gameStarted = false;
+let gameOver = false;
 
-const myCharacter = new Character(10, 20, 70, 124);
+let myCharacter = new Character(10, 20, 70, 124);
 
 //Platforms array and positioning
 let platforms = [];
@@ -19,7 +22,7 @@ function setup() {
   createCanvas(500, 700);
 
   button = new Button();
-
+  GameOverScreen = new GameOver();
   //Starting platforms
   platforms.push(new Book(100, 370));
   platforms.push(new Hat(190, 220));
@@ -32,7 +35,10 @@ if(!gameStarted){
   button.draw();
   return;
 }
-
+if (gameOver){
+  GameOverScreen.draw();
+  return;
+}
   // Character collision invisible rectangle
   let characterBottom = myCharacter.yPos + 600;
   let characterLeft = myCharacter.xPos + 210;
@@ -133,6 +139,11 @@ if (!(platform instanceof Plate) || !platform.broken) {
   myCharacter.yPos += myCharacter.ySpeed;
   myCharacter.ySpeed += myCharacter.gravity;
 
+  if(myCharacter.yPos > height){
+    gameOver = true;
+    return;
+  }
+
   // Scrolling
   if (myCharacter.yPos < 0) {
     scrollSpeed = 2.2;
@@ -171,5 +182,24 @@ function mouseClicked(){
     if(button.mouseClicked()){
       gameStarted =true;
     }
+    return;
   }
+    if(gameOver){
+   if(GameOverScreen.mouseClicked()){
+    resetGame();
+    gameOver = false;
+
+    }
+    return;
+  }
+}
+function resetGame(){
+  myCharacter = new Character(10, 20, 70, 124);
+  platforms= [];
+  platforms.push(new Book(100, 370));
+  platforms.push(new Hat(190, 220));
+  platforms.push(new Plate(10,160));
+
+  nextPlatformY = 70;
+  scrollSpeed = 0;
 }
