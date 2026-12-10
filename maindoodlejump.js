@@ -28,22 +28,29 @@ function draw() {
   let characterLeft = myCharacter.xPos + 210;
   let characterRight = myCharacter.xPos + 250;
 
-  // Spawn random platforms
-  //70% chance to spawn a book
-  // 30% chance to spawn a hat
-  if (characterBottom < nextPlatformY + 600) {
-    if (random(1) < 0.3) {
-      // Spawn hats
-      let randomX = random(-40, 290);
-      platforms.push(new Hat(randomX, nextPlatformY));
-    } else {
-      // Spawn books
-      let randomX = random(-70, 320);
-      platforms.push(new Book(randomX, nextPlatformY));
-    }
+  //Spawn random platforms
+  //60% chance to spawn a book
+  //40% chance to spawn a hat
+  //10% chance to spawn a plate
+if (characterBottom < nextPlatformY + 600) {
 
-    nextPlatformY -= 95;
+  let chance = random(1);
+
+  if (chance < 0.1) {
+    let randomX = random(-70, 320);
+    platforms.push(new Plate(randomX, nextPlatformY));
+
+  } else if (chance < 0.4) {
+    let randomX = random(-40, 290);
+    platforms.push(new Hat(randomX, nextPlatformY));
+
+  } else {
+    let randomX = random(-70, 320);
+    platforms.push(new Book(randomX, nextPlatformY));
   }
+
+  nextPlatformY -= 95;
+}
 
   // Go through every platform
   for (let platform of platforms) {
@@ -88,7 +95,7 @@ function draw() {
     }
 
     // Plate collision invisible rectangle
-    if (platform instanceof Plate) {
+    if (platform instanceof Plate && !platform.broken) {
       let platformTop = platform.y + 250;
       let platformLeft = platform.x + 80;
       let platformRight = platform.x + 215;
@@ -102,11 +109,15 @@ function draw() {
       ) {
         myCharacter.yPos = platformTop - 600;
         myCharacter.ySpeed = -10;
+
+        platform.broken = true;
       }
     }
 
-    // Draw each platform
-    platform.draw();
+   // Draw each platform and break the plate if jumped on
+if (!(platform instanceof Plate) || !platform.broken) {
+  platform.draw();
+}
   }
 
   // Character movement and gravity
