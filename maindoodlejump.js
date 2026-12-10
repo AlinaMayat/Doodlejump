@@ -28,6 +28,7 @@ function draw() {
   let characterLeft = myCharacter.xPos + 210;
   let characterRight = myCharacter.xPos + 250;
 
+<<<<<<< Updated upstream
   //Spawn random platforms
   //60% chance to spawn a book
   //40% chance to spawn a hat
@@ -47,6 +48,22 @@ if (characterBottom < nextPlatformY + 600) {
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Book(randomX, nextPlatformY));
+=======
+  // Spawn random platforms
+  //70% chance to spawn a book
+  // 30% chance to spawn a hat
+  if (characterBottom < nextPlatformY + 600) {
+    if (random(1) < 0.3) {
+      // Spawn hats
+      let randomX = random(-40, 290);
+      platforms.push(new Hat(randomX, nextPlatformY));
+    } else {
+      // Spawn books
+      let randomX = random(-70, 250);
+      platforms.push(new Book(randomX, nextPlatformY));
+    } 
+    nextPlatformY -= 105;
+>>>>>>> Stashed changes
   }
 
   nextPlatformY -= 95;
