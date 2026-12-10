@@ -43,26 +43,25 @@ if(!gameStarted){
   //40% chance to spawn a hat
   //10% chance to spawn a plate
 if (characterBottom < nextPlatformY + 600) {
-
   let chance = random(1);
 
-  if (chance < 0.1) {
+  if (chance < 0.6) {
     let randomX = random(-70, 320);
-    platforms.push(new Plate(randomX, nextPlatformY));
+    platforms.push(new Book(randomX, nextPlatformY));
+    nextPlatformY -= 95;
 
-  } else if (chance < 0.4) {
-    let randomX = random(-40, 290);
+  } else if (chance < 0.9) {
+    let randomX = random(-40, 250);
     platforms.push(new Hat(randomX, nextPlatformY));
+    nextPlatformY -= 100;
 
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Book(randomX, nextPlatformY));
   }
-
-  nextPlatformY -= 95;
 }
 
-  // Go through every platform
+  //process through every platform through arrays
   for (let platform of platforms) {
     // Hat movement and collision
     if (platform instanceof Hat) {
@@ -136,7 +135,7 @@ if (!(platform instanceof Plate) || !platform.broken) {
 
   // Scrolling
   if (myCharacter.yPos < 0) {
-    scrollSpeed = 2.3;
+    scrollSpeed = 2.2;
 
     for (let platform of platforms) {
       if (platform instanceof Book) {
