@@ -2,6 +2,10 @@ import { Character } from "./gameCharacter.js";
 import { Book } from "./platformNormal.js";
 import { Hat } from "./platformMovable.js";
 import { Plate } from "./platformBreakable.js";
+import Button from "./startButton.js";
+
+let button;
+let gameStarted = false;
 
 const myCharacter = new Character(10, 20, 70, 124);
 
@@ -14,6 +18,8 @@ let scrollSpeed = 0;
 function setup() {
   createCanvas(500, 700);
 
+  button = new Button();
+
   //Starting platforms
   platforms.push(new Book(100, 370));
   platforms.push(new Hat(190, 220));
@@ -22,13 +28,16 @@ function setup() {
 
 function draw() {
   background(153, 113, 67);
+if(!gameStarted){
+  button.draw();
+  return;
+}
 
   // Character collision invisible rectangle
   let characterBottom = myCharacter.yPos + 600;
   let characterLeft = myCharacter.xPos + 210;
   let characterRight = myCharacter.xPos + 250;
 
-<<<<<<< Updated upstream
   //Spawn random platforms
   //60% chance to spawn a book
   //40% chance to spawn a hat
@@ -48,22 +57,6 @@ if (characterBottom < nextPlatformY + 600) {
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Book(randomX, nextPlatformY));
-=======
-  // Spawn random platforms
-  //70% chance to spawn a book
-  // 30% chance to spawn a hat
-  if (characterBottom < nextPlatformY + 600) {
-    if (random(1) < 0.3) {
-      // Spawn hats
-      let randomX = random(-40, 290);
-      platforms.push(new Hat(randomX, nextPlatformY));
-    } else {
-      // Spawn books
-      let randomX = random(-70, 250);
-      platforms.push(new Book(randomX, nextPlatformY));
-    } 
-    nextPlatformY -= 105;
->>>>>>> Stashed changes
   }
 
   nextPlatformY -= 95;
@@ -173,4 +166,11 @@ if (!(platform instanceof Plate) || !platform.broken) {
 
   // Draw character
   myCharacter.draw();
+}
+function mouseClicked(){
+  if(!gameStarted){
+    if(button.mouseClicked()){
+      gameStarted =true;
+    }
+  }
 }
