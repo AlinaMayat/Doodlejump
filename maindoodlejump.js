@@ -61,7 +61,7 @@ if (characterBottom < nextPlatformY + 600) {
   } else if (chance < 0.9) {
     let randomX = random(-40, 250);
     platforms.push(new Hat(randomX, nextPlatformY));
-    nextPlatformY -= 95;
+    nextPlatformY -= 100;
 
   } else {
     let randomX = random(-70, 320);
