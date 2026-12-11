@@ -66,7 +66,7 @@ if (characterBottom < nextPlatformY + 600) {
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Plate(randomX, nextPlatformY));
-    nextPlatformY -= 95;
+    nextPlatformY -= 130;
   }
 }
 
@@ -153,7 +153,7 @@ if (!(platform instanceof Plate) || !platform.broken) {
   }
 
     if(scrollingStarted){
-      scrollSpeed = 2.2;
+      scrollSpeed = 2.7;
   
     for (let platform of platforms) {
       if (platform instanceof Book) {
