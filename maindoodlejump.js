@@ -1,7 +1,7 @@
-import { Character } from "./gameCharacter.js";
-import { Book } from "./platformNormal.js";
-import { Hat } from "./platformMovable.js";
-import { Plate } from "./platformBreakable.js";
+import Character from "./gameCharacter.js";
+import Book from "./platformNormal.js";
+import  Hat from "./platformMovable.js";
+import  Plate from "./platformBreakable.js";
 import Button from "./startButton.js";
 import GameOver from "./loosingScene.js";
 
@@ -24,7 +24,7 @@ function setup() {
 
   button = new Button();
   GameOverScreen = new GameOver();
-  
+
   //Starting platforms
   
   platforms.push(new Book(100, 370));
