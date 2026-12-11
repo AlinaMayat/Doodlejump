@@ -54,7 +54,7 @@ if (characterBottom < nextPlatformY + 600) {
   if (chance < 0.6) {
     let randomX = random(-70, 320);
     platforms.push(new Book(randomX, nextPlatformY));
-    nextPlatformY -= 95;
+    nextPlatformY -= 140;
 
   } else if (chance < 0.9) {
     let randomX = random(-40, 250);
