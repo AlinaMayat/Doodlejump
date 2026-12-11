@@ -9,6 +9,7 @@ let button;
 let GameOverScreen;
 let gameStarted = false;
 let gameOver = false;
+let scrollingStarted = false;
 
 let myCharacter = new Character(10, 20, 70, 124);
 
@@ -31,6 +32,7 @@ function setup() {
 
 function draw() {
   background(153, 113, 67);
+
 if(!gameStarted){
   button.draw();
   return;
@@ -59,12 +61,11 @@ if (characterBottom < nextPlatformY + 600) {
   } else if (chance < 0.9) {
     let randomX = random(-40, 250);
     platforms.push(new Hat(randomX, nextPlatformY));
-    nextPlatformY -= 95;
+    nextPlatformY -= 100;
 
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Plate(randomX, nextPlatformY));
-    nextPlatformY -= 95;
   }
 }
 
@@ -78,7 +79,7 @@ if (characterBottom < nextPlatformY + 600) {
       let myHatLeft = platform.xPos + 165;
       let myHatRight = platform.xPos + 235;
 
-     //Check that the character lands on
+     //Check that the character lands on 
       if (
         myCharacter.ySpeed > 0 &&
         characterBottom >= myHatTop &&
@@ -140,15 +141,19 @@ if (!(platform instanceof Plate) || !platform.broken) {
   myCharacter.yPos += myCharacter.ySpeed;
   myCharacter.ySpeed += myCharacter.gravity;
 
-  if(myCharacter.yPos > height){
+ if(myCharacter.yPos + 500 > height){
     gameOver = true;
     return;
   }
 
   // Scrolling
-  if (myCharacter.yPos < 0) {
-    scrollSpeed = 2.2;
+  if (myCharacter.yPos < -150) {
+    scrollingStarted= true;
+  }
 
+    if(scrollingStarted){
+      scrollSpeed = 2.2;
+  
     for (let platform of platforms) {
       if (platform instanceof Book) {
         platform.y += scrollSpeed;
@@ -203,4 +208,5 @@ function resetGame(){
 
   nextPlatformY = 70;
   scrollSpeed = 0;
+  scrollingStarted = false;
 }

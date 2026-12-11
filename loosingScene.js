@@ -16,7 +16,6 @@ export default class GameOver {
 
   fill(0);
   text('Start over?', 300, 380);
-  pop();
 }
  mouseClicked(){
     if (mouseX > this.x && mouseX < this.x + this.width && mouseY > this.y && mouseY < this.y + this.height)
