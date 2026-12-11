@@ -61,11 +61,12 @@ if (characterBottom < nextPlatformY + 600) {
   } else if (chance < 0.9) {
     let randomX = random(-40, 250);
     platforms.push(new Hat(randomX, nextPlatformY));
-    nextPlatformY -= 100;
+    nextPlatformY -= 95;
 
   } else {
     let randomX = random(-70, 320);
     platforms.push(new Plate(randomX, nextPlatformY));
+    nextPlatformY -= 95;
   }
 }
 
