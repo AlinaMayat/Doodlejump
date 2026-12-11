@@ -153,7 +153,7 @@ if (!(platform instanceof Plate) || !platform.broken) {
   }
 
     if(scrollingStarted){
-      scrollSpeed = 2.7;
+      scrollSpeed = 2.9;
   
     for (let platform of platforms) {
       if (platform instanceof Book) {
