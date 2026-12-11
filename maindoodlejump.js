@@ -1,7 +1,7 @@
 import Character from "./gameCharacter.js";
 import Book from "./platformNormal.js";
-import  Hat from "./platformMovable.js";
-import  Plate from "./platformBreakable.js";
+import Hat from "./platformMovable.js";
+import Plate from "./platformBreakable.js";
 import Button from "./startButton.js";
 import GameOver from "./loosingScene.js";
 
