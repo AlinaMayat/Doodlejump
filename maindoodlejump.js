@@ -24,7 +24,9 @@ function setup() {
 
   button = new Button();
   GameOverScreen = new GameOver();
+  
   //Starting platforms
+  
   platforms.push(new Book(100, 370));
   platforms.push(new Hat(190, 220));
   platforms.push(new Plate(10, 160));
@@ -48,7 +50,7 @@ if (gameOver){
 
   //Spawn random platforms
   //60% chance to spawn a book
-  //40% chance to spawn a hat
+  //30% chance to spawn a hat
   //10% chance to spawn a plate
 if (characterBottom < nextPlatformY + 600) {
   let chance = random(1);
