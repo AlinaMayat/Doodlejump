@@ -144,7 +144,7 @@ if (!(platform instanceof Plate) || !platform.broken) {
   myCharacter.yPos += myCharacter.ySpeed;
   myCharacter.ySpeed += myCharacter.gravity;
 
- if(myCharacter.yPos + 500 > height){
+ if(myCharacter.yPos + 476 > height){
     gameOver = true;
     return;
   }
